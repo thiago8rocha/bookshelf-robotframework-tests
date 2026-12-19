@@ -21,7 +21,7 @@ APP_SERVICES   := database backend frontend
 F ?=
 T ?=
 
-.PHONY: help up down logs build test test-api test-ui test-e2e test-performance test-smoke test-tag test-file report clean rebuild
+.PHONY: help up down logs build lint test test-api test-ui test-e2e test-performance test-smoke test-tag test-file report clean rebuild
 
 help:
 	@echo ""
@@ -44,6 +44,7 @@ help:
 	@echo "    make test-smoke      Roda apenas testes marcados com 'smoke'"
 	@echo "    make test-tag T=logout    Roda testes com uma tag específica"
 	@echo "    make test-file F=tests/ui/login/login.robot"
+	@echo "    make lint            Checks conventions (no new Sleep), no Docker needed"
 	@echo ""
 	@echo "  Resultados:"
 	@echo "    make report          Abre o relatório HTML no browser (results/log.html)"
@@ -116,6 +117,9 @@ test-performance:
 
 test-smoke:
 	$(MAKE) _run ROBOT_ARGS="--include smoke tests"
+
+lint:
+	python3 scripts/check_conventions.py
 
 ## make test-tag T=logout
 test-tag:

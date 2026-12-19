@@ -50,6 +50,9 @@ jobs:
       - name: Checkout Robot Tests
         uses: actions/checkout@v4
 
+      - name: Check test conventions
+        run: python3 scripts/check_conventions.py
+
       - name: Checkout bookshelf-api
         uses: actions/checkout@v4
         with:

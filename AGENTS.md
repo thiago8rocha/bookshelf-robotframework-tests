@@ -25,7 +25,8 @@ reported with Allure. It is a public portfolio project. The sister suite in Play
 - Report: `make report` opens `results/log.html`.
 - Without Docker: `pip install -r requirements.txt allure-robotframework`, `rfbrowser init`, then for example
   `python -m robot --listener allure_robotframework -d results tests/ui/login/login.robot`. Performance tests also need K6.
-- There is no linter configured.
+- Conventions check: `make lint` (no Docker; also the first CI step) fails on new `Sleep` calls. Legacy ones are counted
+  per file in `scripts/conventions-baseline.json`; lower a count when you remove one, never raise it. There is no Robocop.
 
 ## How to run against the app
 
@@ -42,8 +43,8 @@ and `BROWSER` are read from the environment, and `HEADLESS` is a Robot variable 
   list items use `name-${id}`. A missing id is fixed in `bookshelf-frontend`, not with a fragile selector.
 - Keep selectors and waits inside keywords of `resources/actions` (high level) or `resources/helpers` (technical); test files
   read as user steps.
-- Waits: `Wait For Elements State` and `Wait For Load State`. Do not add `Sleep`; the ones in `login.robot`, `wcag.robot`,
-  `books.resource` and `login.resource` are legacy.
+- Waits: `Wait For Elements State` and `Wait For Load State`. Do not add `Sleep`; the ones in `wcag.robot` and
+  `books.resource` are legacy.
 - Test names are Title Case sentences (`Old User Can Create Book With All Fields`). Every test has `[Documentation]` and `[Tags]`:
   area (`books`, `auth`...), kind (`positive`, `negative`), layer (`ui`, `api`), selection (`smoke`, `regression`) and a unique
   `ID=<PREFIX><NNN>`. Prefixes in use: ACCESS, API, AUTH, BOOKS, BSTAT, DASH, E2E, LOGIN, LOGOUT, MKT, REGISTER, RESP, SESSION, STORE.
@@ -85,4 +86,5 @@ lowercase imperative. Do not commit or push unless asked. Do not add AI-attribut
 
 - The changed suite passes with `make test-file F=<file>` five times in a row, and `make test` still passes.
 - No `Sleep` and no real third-party call was added.
+- `make lint` passes.
 - Every new test has documentation, tags and a unique `ID=`.

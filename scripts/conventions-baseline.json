@@ -1,0 +1,6 @@
+{
+  "no-sleep": {
+    "resources/actions/books.resource": 2,
+    "tests/ui/accessibility/wcag.robot": 2
+  }
+}
